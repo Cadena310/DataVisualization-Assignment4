@@ -3,8 +3,6 @@
 
 > Data Visualization. US state maps built with D3 in the Albers USA projection: a base map, a map colored by Census division, and three nuclear power choropleths, each with a legend. The choropleths show total nuclear generation in 2023, nuclear's share of each state's electricity in 2023, and the percent change from 2000 to 2023. Sequential color scales are used for the 2023 amounts and shares, and a diverging scale for the change. States with no nuclear power are shown in grey.
 
-<img src="images/nuclear-2023.png" alt="Choropleth of total nuclear energy by state, 2023" width="49%"> <img src="images/nuclear-change-2000-2023.png" alt="Choropleth of percent change in nuclear energy by state, 2000-2023" width="49%">
-
 **Installation**
 ---
 1. `git clone https://github.com/Cadena310/DataVisualization-Assignment4.git`
@@ -46,6 +44,10 @@ projection1 = d3.geoAlbersUsa().fitSize([w, h], mapData)
 }
 ```
 
+![Base map of the US states in the Albers USA projection](images/base-map.png)
+
+*Part 1a - Base map of the US states (Albers USA projection)*
+
 ### Part 1b - Census divisions
 **Goal:** color each state by its US Census division.
 
@@ -75,6 +77,10 @@ mapSvg.selectAll("path")
   .attr("fill", d => colorScale(findDivision(d)))
   .attr("stroke", "black")
 ```
+
+![US states colored by Census division](images/census-divisions.png)
+
+*Part 1b - States colored by their 9 US Census divisions*
 
 ### Part 2a - 2023 nuclear generation
 **Goal:** a choropleth of the total nuclear electricity each state produced in 2023.
@@ -129,6 +135,10 @@ mapSvg.append("circle").attr("cx", 480).attr("cy", 550).attr("r", 8).style("fill
 mapSvg.append("text").attr("x", 490).attr("y", 555).text("No Nuclear Energy").style("font-size", "10")
 ```
 
+![Choropleth of total nuclear energy by state, 2023](images/nuclear-2023.png)
+
+*Part 2a - Total nuclear generation by state, 2023 (sequential green scale; grey = no nuclear)*
+
 ### Part 2b - 2023 nuclear share
 **Goal:** show nuclear as a *percentage* of each state's total electricity. Raw totals mostly reflect how big a state is.
 
@@ -173,6 +183,10 @@ zero_check2B = function zero_check2B(d) {
   else          { return colorScale2B(num) }
 }
 ```
+
+![Choropleth of nuclear share of each state's electricity, 2023](images/nuclear-share-2023.png)
+
+*Part 2b - Nuclear as a percentage of each state's total electricity, 2023 (sequential yellow-red scale)*
 
 ### Part 2c - Change from 2000 to 2023
 **Goal:** show how each state's nuclear output changed between 2000 and 2023.
@@ -220,6 +234,10 @@ zero_check2C = function zero_check2C(d) {
   else             { return colorScale2C(num) }
 }
 ```
+
+![Choropleth of percent change in nuclear energy by state, 2000-2023](images/nuclear-change-2000-2023.png)
+
+*Part 2c - Percent change in nuclear generation, 2000 to 2023 (diverging red-yellow-green scale)*
 
 **Step 4: sanity-check the results.** I checked Illinois, the largest producer, by hand. Its output rose about 9% between 2000 and 2023 (the formula below returns -9.3 because it subtracts in the opposite order). I also noted that Iowa, Massachusetts and Vermont went from some nuclear power to none.
 ```js
